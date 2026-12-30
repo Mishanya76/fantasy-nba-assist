@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DraftAssist — ассистент драфта НБА · 9 кат · 16 команд</title>
+<meta name="description" content="Интерактивный ассистент драфта фэнтези НБА: 9 категорий, 16 команд, Z-score рейтинги игроков на основе статистики из CSV." />
+<link rel="stylesheet" href="styles.css?v=20261230a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-badge">🏀</span>
+      <span class="logo-text">Draft<em>Assist</em></span>
+    </a>
+    <nav class="nav">
+      <a href="#features">Возможности</a>
+      <a href="#draft">Драфт-центр</a>
+      <a href="#calendar">Календарь</a>
+      <a href="#how">Как работает</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#draft">К драфту <span class="arrow">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <span class="eyebrow">#FantasyHoops · сезон 2026/27</span>
+      <h1>Прокачай свой <span class="accent">драфт</span> НБА</h1>
+      <p class="lede">
+        Ассистент, который живёт на твоей статистике. 9 категорий, лига на 16 команд:
+        Z-score рейтинг игроков, отслеживание пиков в реальном времени и живой контроль категорий твоей команды.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#draft">Запустить драфт-центр</a>
+        <a class="btn btn-ghost" href="#features">Что внутри</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>9</b><span>категорий</span></div>
+        <div class="stat"><b>16</b><span>команд</span></div>
+        <div class="stat"><b>200</b><span>игроков</span></div>
+        <div class="stat"><b>Z</b><span>score рейтинг</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Возможности</span>
+        <h2>Всё, чтобы затащить драфт</h2>
+        <p class="lede">Никаких таблиц в Excel и вслепую — ассистент считает сам на твоих данных.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-ico">Σ</div>
+          <h3>Z-score рейтинг</h3>
+          <p>Каждый игрок получает суммарный балл по всем 9 категориям. Проценты и потери взвешены честно.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">9</div>
+          <h3>Классика 9-кат</h3>
+          <p>PTS · REB · AST · STL · BLK · 3PM · FG% · FT% · TO. Ровно тот формат, что у тебя в лиге.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">16</div>
+          <h3>От 8 до 16 команд</h3>
+          <p>Размер задаётся отдельно для каждой лиги: 16 команд по 11 игроков в одной и 12 команд по 10 — в другой, со своим снейк-порядком и пиками.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">⇄</div>
+          <h3>Снейк-драфт</h3>
+          <p>Встроенный порядок «змейки»: кто забирает следующим, считается автоматически.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">📊</div>
+          <h3>Баланс категорий</h3>
+          <p>Живые бары твоей команды против среднего по лиге. Видно, что пантить, а что укреплять.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">🏆</div>
+          <h3>Все команды в одной таблице</h3>
+          <p>Сводная таблица 16 команд × 9 категорий: лидеры подсвечены, колонки сортируются кликом.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">⬇</div>
+          <h3>Выгрузка результатов</h3>
+          <p>Драфт-борд, ростеры и сводка — в CSV одним файлом или по частям. Открывается в Excel как есть.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">CSV</div>
+          <h3>Твой CSV — база</h3>
+          <p>Статистика подгружается из <code>data/players.csv</code>, загружается твоим файлом или правится прямо на сайте в визуальном редакторе. Выгрузка обратно в CSV — в один клик.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">⇄</div>
+          <h3>Замены после драфта</h3>
+          <p>Режим «⇄ Замены» на панели драфта: обменяй игроков между командами или подсади свободного агента, сняв с ростера лишнего. Составы, матч-ап, сводка и экспорт пересчитываются, каждая замена отменяется.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-ico">🗓</div>
+          <h3>Календарь недель</h3>
+          <p>25 недель сезона 2026/27 по реальному календарю НБА — от старта 20 октября до финала регулярки 11 апреля. Клик по неделе открывает сетку «команда × день»: кто играет, дома или в гостях, а сколько матчей в неделю приходится на твоих игроков.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DRAFT CENTER ============ -->
+  <section id="draft" class="section section-draft">
+    <div class="draft-bg"></div>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Драфт-центр</span>
+        <h2>Весь драфт на одном экране</h2>
+        <p class="lede">Выбери свою команду, отмечай пики всех участников и следи за категориями ростера в реальном времени.</p>
+      </div>
+
+      <div class="league-bar">
+        <span class="league-label">Лига</span>
+        <div class="league-chips" id="league-chips"></div>
+        <button class="btn btn-ghost btn-xs" id="league-add" title="Добавить лигу">＋</button>
+        <button class="btn btn-ghost btn-xs" id="league-del" title="Удалить активную лигу">🗑</button>
+        <span class="league-size">
+          <label for="team-size">команд</label>
+          <select id="team-size" title="Число команд в этой лиге. Меняется отдельно для каждой лиги"></select>
+        </span>
+        <span class="league-size">
+          <label for="roster-size">в ростере</label>
+          <select id="roster-size" title="Сколько игроков в ростере каждой команды в этой лиге"></select>
+        </span>
+        <span class="league-warn" id="league-warn"></span>
+        <span class="league-rename">
+          <input id="league-name" maxlength="20" placeholder="Название лиги" />
+        </span>
+      </div>
+
+      <div class="draft-tabs">
+        <button class="tab-btn active" data-tab="draft">⛹ Драфт</button>
+        <button class="tab-btn" data-tab="matchup">⚔ Матч-ап</button>
+        <button class="tab-btn" data-tab="facts" title="Фактический матч-ап недели: ввод по дням, остатки игр, сравнение по общим показателям">📈 Факты</button>
+        <button class="tab-btn" data-tab="standings">📊 Сводка</button>
+      </div>
+
+      <div id="tab-draft">
+      <div class="draft-toolbar" id="toolbar">
+        <div class="toolbar-group">
+          <label for="my-team">Моя команда</label>
+          <select id="my-team"></select>
+        </div>
+        <div class="toolbar-group toolbar-myname">
+          <label for="my-name">Название</label>
+          <input id="my-name" type="text" placeholder="Назови команду" maxlength="16" />
+        </div>
+        <div class="toolbar-group">
+          <label for="target-team">Кому забираем</label>
+          <select id="target-team"></select>
+        </div>
+        <div class="toolbar-group recommendation" id="recommendation">
+          <label>Подсказка</label>
+          <div class="recommend-value">—</div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-ghost btn-sm" id="edit-names">🏷 Команды</button>
+          <button class="btn btn-ghost btn-sm" id="edit-data">✎ Данные</button>
+          <button class="btn btn-ghost btn-sm" id="swap-mode" title="Заменять игроков в ростерах после драфта: обмен между командами или подсадка свободного агента">⇄ Замены</button>
+          <button class="btn btn-ghost btn-sm" id="undo">↶ Отменить</button>
+          <button class="btn btn-danger btn-sm" id="reset">× Сброс</button>
+          <label class="btn btn-primary btn-sm file-btn">
+            ⬆ Свой CSV
+            <input type="file" id="csv-file" accept=".csv,text/csv" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="swap-hint" id="swap-hint" hidden></div>
+
+      <div class="teams-strip" id="teams"></div>
+
+      <div class="draft-grid">
+        <div class="panel panel-market">
+          <div class="panel-head">
+            <h3>Рынок игроков <span class="count-badge" id="available-count">0</span></h3>
+            <div class="market-controls">
+              <input type="search" id="search" placeholder="Поиск по имени…" />
+              <label class="switch-label"><input type="checkbox" id="show-taken" /> забранные</label>
+              <label class="switch-label" title="Перетаскивай строки мышкой — порядок сохранится"><input type="checkbox" id="manual-order" /> ручной порядок</label>
+              <label class="punt-label" title="Исключить одну категорию из Z-score — чтобы оценить игрока без неё">
+                <span>Пант</span>
+                <select id="punt-cat"><option value="">— не пантить —</option></select>
+              </label>
+              <span class="punt-note" id="punt-note"></span>
+            </div>
+          </div>
+          <div class="table-wrap" id="table-wrap"></div>
+        </div>
+
+        <aside class="panel panel-team">
+          <div class="panel-head">
+            <h3 id="team-panel-title">Моя команда</h3>
+            <button class="btn btn-ghost btn-xs" id="toggle-picks">Пики</button>
+          </div>
+          <div id="team-body">
+            <div class="roster" id="roster"></div>
+            <div class="cat-section">
+              <h4>Категории команды <span class="hint">(z-score против лиги)</span></h4>
+              <div class="catbars" id="catbars"></div>
+            </div>
+            <div class="cat-section">
+              <h4>История пиков</h4>
+              <div class="log" id="log"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="counters" id="counters"></div>
+      </div><!-- /tab-draft -->
+
+      <!-- ============ MATCHUP TAB ============ -->
+      <div id="tab-matchup" class="matchup" hidden>
+        <div class="matchup-controls">
+          <select id="mv-team-a"></select>
+          <span class="vs">VS</span>
+          <select id="mv-team-b"></select>
+          <label class="switch-label" title="Учитывать игры недели каждого игрока — количество матчей подставляется из календаря"><input type="checkbox" id="mv-weekly" checked /> учёт матчей недели</label>
+          <button class="btn btn-ghost btn-sm" id="mv-cal" title="Подставить количество матчей каждого игрока из календаря НБА по его команде">↺ Из календаря</button>
+          <button class="btn btn-ghost btn-sm" id="mv-sched">🗓 Игры недели</button>
+          <span class="mv-week-label" id="mv-week-label"></span>
+        </div>
+        <div id="mv-body"></div>
+      </div>
+
+      <!-- ============ FACTS TAB ============ -->
+      <div id="tab-facts" class="facts" hidden>
+        <div class="matchup-controls facts-controls">
+          <select id="fw-team-b" title="Соперник для сравнения"></select>
+          <select id="fw-week" title="Неделя сезона НБА (совпадает с календарём на лендинге)"></select>
+          <span class="mv-week-label" id="fw-label"></span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="fw-clear-day" title="Стереть ввод выбранного дня">Очистить день</button>
+          <button class="btn btn-danger btn-sm" id="fw-clear-week" title="Стереть весь ввод и остатки за неделю">Очистить неделю</button>
+        </div>
+        <p class="fw-hint">Вводи фактические итоги команды за день одной строкой (пустая ячейка — не заполнено). Сравнение идёт по общим показателям недели (суммы, % — среднее). Остаток матчей — по каждому игроку; по нему считается прогноз итога: факт + сезонные средние × остаток.</p>
+        <div class="fw-days" id="fw-days"></div>
+        <div class="panel fw-panel">
+          <div class="panel-head"><h3>Прогноз итога матч-апа</h3></div>
+          <div id="fw-chart"></div>
+        </div>
+        <div class="panel fw-panel">
+          <div class="panel-head"><h3 id="fw-entry-title">Ввод за день</h3></div>
+          <div class="table-wrap" id="fw-entry"></div>
+        </div>
+        <div class="fw-grid2">
+          <div class="panel fw-panel">
+            <div class="panel-head"><h3>Сводка недели — общие показатели</h3></div>
+            <div id="fw-summary"></div>
+          </div>
+          <div class="panel fw-panel">
+            <div class="panel-head"><h3>Игры игроков — остаток</h3></div>
+            <div class="table-wrap" id="fw-games"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ STANDINGS TAB ============ -->
+      <div id="tab-standings" class="standings" hidden>
+        <div class="standings-controls">
+          <label class="switch-label" title="Реальные суммы вместо z-score"><input type="checkbox" id="st-raw" /> сырые итоги</label>
+          <label class="switch-label" title="Учитывать игры недели каждого игрока"><input type="checkbox" id="st-weekly" /> учёт матчей недели</label>
+          <span class="mv-week-label" id="st-week-label"></span>
+          <span class="spacer"></span>
+          <button class="btn btn-ghost btn-sm" id="exp-board">⬇ Драфт-борд</button>
+          <button class="btn btn-ghost btn-sm" id="exp-rosters">⬇ Ростеры</button>
+          <button class="btn btn-ghost btn-sm" id="exp-standings">⬇ Сводка</button>
+          <button class="btn btn-primary btn-sm" id="exp-all">⬇ Всё одним файлом</button>
+        </div>
+        <div class="standings-legend">
+          <span class="lg-lead">лидер в категории</span>
+          <span class="lg-lag">последний в категории</span>
+          <span class="lg-mine">моя команда</span>
+          <span id="st-mode-note"></span>
+        </div>
+        <div class="table-wrap standings-wrap" id="st-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section id="how" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Как работает</span>
+        <h2>Три шага до уверенного драфта</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Загрузи статистику</h3>
+          <p>Файл <code>players.csv</code> уже лежит в проекте. Обнови его своими цифрами или загрузи прямо в драфт-центре.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Настрой лиги</h3>
+          <p>Веди до 4 лиг сразу: у каждой свои пики, команда, порядок и расписание недели. Переключайся одним кликом.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Веди драфт</h3>
+          <p>Отмечай пики всех менеджеров. Смотри топ доступных игроков и следи, какие категории твоей команде проваливаются.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section id="calendar" class="section section-cal">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Календарь 2026/27</span>
+        <h2>25 недель сезона по календарю НБА</h2>
+        <p class="lede">Недели идут с понедельника по воскресенье: неделя 1 — 19–25 октября, первый игровой вечер 20 октября. Номер недели совпадает с полем «Неделя» в модалке «🗓 Игры недели» — так недельная проекция в матч-апе и сводке считается по реальному календарю.</p>
+      </div>
+
+      <div class="cal-stats">
+        <div class="stat"><b>20.10</b><span>старт сезона</span></div>
+        <div class="stat"><b>25</b><span>недель регулярки</span></div>
+        <div class="stat"><b>1200</b><span>игр в расписании</span></div>
+        <div class="stat"><b>11.04</b><span>финал регулярки</span></div>
+      </div>
+
+      <p class="cal-legend">В колонке «Игр у команды» — среднее число матчей за неделю и диапазон от–до; «+ Кубок» — игры NBA Cup, которые добавляются по ходу турнира. Клик по строке недели (или по номеру ниже) открывает сетку «команда × день».</p>
+
+      <div class="cal-wrap">
+        <table class="cal">
+          <thead>
+            <tr><th class="cal-hn">Нед</th><th>Даты</th><th>Игр у команды</th><th>Всего</th><th>События недели</th></tr>
+          </thead>
+          <tbody>
+            <tr class="cal-hl"><td class="cal-n">1</td><td>19–25 окт</td><td class="cal-games">2.9 · 2–4</td><td class="cal-total">43</td><td class="cal-note n-start">Старт сезона — 20 октября, первый вечер у NBC</td></tr>
+            <tr class="cal-hl"><td class="cal-n">2</td><td>26 окт – 1 ноя</td><td class="cal-games">3.3 · 2–4</td><td class="cal-total">49</td><td class="cal-note n-cup">Старт NBA Cup — 30 октября, групповые игры</td></tr>
+            <tr><td class="cal-n">3</td><td>2–8 ноя</td><td class="cal-games">3.6 · 3–4</td><td class="cal-total">54</td><td class="cal-note">Игра в Мехико — Денвер vs Индиана, 7 ноября</td></tr>
+            <tr><td class="cal-n">4</td><td>9–15 ноя</td><td class="cal-games">3.4 · 2–4</td><td class="cal-total">51</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">5</td><td>16–22 ноя</td><td class="cal-games">3.4 · 2–4</td><td class="cal-total">51</td><td class="cal-note"></td></tr>
+            <tr class="cal-hl"><td class="cal-n">6</td><td>23–29 ноя</td><td class="cal-games">3.2 · 2–4</td><td class="cal-total">48</td><td class="cal-note n-off">Благодарение 26 ноября — матчей нет</td></tr>
+            <tr class="cal-hl"><td class="cal-n">7</td><td>30 ноя – 6 дек</td><td class="cal-games">1.9 · 1–2 + Кубок</td><td class="cal-total">29</td><td class="cal-note n-cup">Окно Кубка: 4–6 декабря без матчей, сетка на 4–11 декабря уточняется</td></tr>
+            <tr class="cal-hl"><td class="cal-n">8</td><td>7–13 дек</td><td class="cal-games">0.9 · 0–1 + Кубок</td><td class="cal-total">14</td><td class="cal-note n-cup">Короткая неделя: матчи только 12–13 декабря плюс игры Кубка</td></tr>
+            <tr><td class="cal-n">9</td><td>14–20 дек</td><td class="cal-games">3.7 · 2–4</td><td class="cal-total">55</td><td class="cal-note"></td></tr>
+            <tr class="cal-hl"><td class="cal-n">10</td><td>21–27 дек</td><td class="cal-games">3.5 · 2–4</td><td class="cal-total">53</td><td class="cal-note n-xmas">Рождество 25 декабря — 5 матчей в телевизионном окне</td></tr>
+            <tr><td class="cal-n">11</td><td>28 дек – 3 янв</td><td class="cal-games">3.5 · 2–4</td><td class="cal-total">52</td><td class="cal-note">Holiday Hoops 28–29 декабря, Новый год — 1 января</td></tr>
+            <tr><td class="cal-n">12</td><td>4–10 янв</td><td class="cal-games">3.6 · 3–5</td><td class="cal-total">54</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">13</td><td>11–17 янв</td><td class="cal-games">3.5 · 2–5</td><td class="cal-total">52</td><td class="cal-note">Европа: Париж 14 января, Манчестер 17 января — Сперс vs Пеликанс</td></tr>
+            <tr><td class="cal-n">14</td><td>18–24 янв</td><td class="cal-games">3.5 · 2–4</td><td class="cal-total">52</td><td class="cal-note">День Мартина Лютера Кинга — 18 января, тройной вечер NBC</td></tr>
+            <tr><td class="cal-n">15</td><td>25–31 янв</td><td class="cal-games">3.6 · 3–4</td><td class="cal-total">54</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">16</td><td>1–7 фев</td><td class="cal-games">3.6 · 3–4</td><td class="cal-total">54</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">17</td><td>8–14 фев</td><td class="cal-games">3.5 · 2–5</td><td class="cal-total">53</td><td class="cal-note"></td></tr>
+            <tr class="cal-hl"><td class="cal-n">18</td><td>15–21 фев</td><td class="cal-games">2.0 · 1–3</td><td class="cal-total">30</td><td class="cal-note n-as">День президента 15 февраля, затем перерыв All-Star: игры до 18-го, Матч всех звёзд 21 февраля в Финиксе</td></tr>
+            <tr class="cal-hl"><td class="cal-n">19</td><td>22–28 фев</td><td class="cal-games">2.1 · 1–3</td><td class="cal-total">32</td><td class="cal-note n-as">Возобновление сезона — 25 февраля</td></tr>
+            <tr><td class="cal-n">20</td><td>1–7 мар</td><td class="cal-games">3.3 · 2–4</td><td class="cal-total">49</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">21</td><td>8–14 мар</td><td class="cal-games">3.5 · 3–4</td><td class="cal-total">53</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">22</td><td>15–21 мар</td><td class="cal-games">3.5 · 2–4</td><td class="cal-total">52</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">23</td><td>22–28 мар</td><td class="cal-games">3.6 · 2–4</td><td class="cal-total">54</td><td class="cal-note"></td></tr>
+            <tr><td class="cal-n">24</td><td>29 мар – 4 апр</td><td class="cal-games">3.7 · 2–4</td><td class="cal-total">55</td><td class="cal-note"></td></tr>
+            <tr class="cal-hl"><td class="cal-n">25</td><td>5–11 апр</td><td class="cal-games">3.8 · 3–4</td><td class="cal-total">57</td><td class="cal-note n-end">Финал регулярного сезона — 11 апреля, 15 матчей в один вечер</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cw-controls">
+        <div class="cw-bar" id="cw-bar"></div>
+        <div class="cw-head" id="cw-head">Неделя 1</div>
+        <div class="cw-wrap" id="cw-wrap"></div>
+        <p class="cw-note" id="cw-note" style="display:none"></p>
+        <p class="cw-legend">Зелёный — домашняя игра, серым с «@» — в гостях, пустая клетка — выходной. «Игр» — матчи команды за неделю, внизу по дням — всего игр в лиге.</p>
+      </div>
+
+      <div class="cal-foot">
+        <p><b>После регулярки:</b> плей-ин 13–16 апреля, плейофф — с 17 апреля, финалы НБА — июнь 2027.</p>
+        <p class="cal-src">Расписание НБА опубликовано 13 августа 2026, данные ESPN на 8 октября 2026. У каждой команды в расписании 80 игр — ещё две добавятся по итогам NBA Cup, поэтому игры Кубка 4–11 декабря помечены «+ Кубок» и уточняются по ходу турнира.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="section">
+    <div class="container container-narrow">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq" id="faq">
+        <details>
+          <summary>Что такое формат 9-кат?</summary>
+          <p>Лига считается по девяти статистическим категориям: очки (PTS), подборы (REB), передачи (AST), перехваты (STL), блоки (BLK), трёхочковые (3PM), процент бросков с игры (FG%), процент штрафных (FT%) и потери (TO). Побеждает по каждой категории та команда, у которой итоговый показатель выше.</p>
+        </details>
+        <details>
+          <summary>Что такое Z-score и зачем он нужен?</summary>
+          <p>Z-score показывает, на сколько стандартных отклонений игрок лучше или хуже среднего по лиге в конкретной категории. Сумма девяти Z-score — это единое число ценности игрока для драфта. Проценты считаются с весами по попыткам (как у Hashtag Basketball): результативные броски — FGM, попытки — FGA, так что 10 из 12 важнее, чем 1 из 2. Потери — с отрицательным знаком.</p>
+        </details>
+        <details>
+          <summary>Как работает пант на рынке?</summary>
+          <p>Селектор «Пант» над таблицей игроков исключает одну категорию из Z: появляется колока «Z без …», а сама колонка категории подсвечивается. Так видно, насколько игрок ценен без конкретной категории — например, без 3PM или без FT%. Выбранная категория сохраняется для лиги и действует только на подсказки и Z в таблице: пики, матч-ап, ростеры и сводка считаются как обычно.</p>
+        </details>
+        <details>
+          <summary>Сколько игроков берут в команду?</summary>
+          <p>Лимит ростера зависит от размера пула и числа команд: ассистент делит игроков на команды и округляет вниз до допустимого размера. Для пула из 200 игроков это 16 команд × 12, 14 × 14, 12 × 16, 10 × 20 и 8 × 20 — то есть при 12 командах можно взять 13 (и до 16) игроков. По умолчанию — 11 на команду. Размер задаётся отдельно для каждой лиги: селектор «в ростере» меняет и лимит для каждой команды, и подсказки «N / N» на чипах команд и в сводке. Если уменьшить число команд или ростер, когда пиков уже больше, ассистент спросит и оставит первые пики каждой команды, а лишние удалит.</p>
+        </details>
+        <details>
+          <summary>Как работает снейк-драфт?</summary>
+          <p>В нечётных раундах пики идут с 1-й по последнюю команду, в чётных — в обратном порядке. Так все участники получают примерно равную суммарную ценность пиков.</p>
+        </details>
+        <details>
+          <summary>У меня в одной лиге 16 команд, а в другой 12 — как это учесть?</summary>
+          <p>Размер лиги задаётся селекторами «команд» и «в ростере» прямо в панели лиг и сохраняется отдельно для каждой лиги. Они влияют на всё, что зависит от настроек: снейк-порядок, список команд, ростеры, матч-ап, сводку, раунды в выгрузке и подсказки «пик / лимит». Если менять настройки, когда пики уже есть, ассистент спросит, что удалить, и отменит изменение при отказе. Если игроков в пуле не хватает на все места, появится предупреждение над доской.</p>
+        </details>
+        <details>
+          <summary>Можно менять игроков после драфта?</summary>
+          <p>Да. Включи «⇄ Замены» на панели драфта: кликни игрока, которого убираешь (в своём ростере или на рынке — забранные в этом режиме видны), затем — кем его заменить. Два занятых игрока меняются командами, свободный агент занимает освободившееся место — размеры ростеров не меняются. История пиков и драфт-борд сохраняются, каждая замена отменяется кнопкой «↶» в подсказке.</p>
+        </details>
+        <details>
+          <summary>Как по неделям считать матчи?</summary>
+          <p>Номер недели из модалки «🗓 Игры недели» совпадает с разделом «Календарь»: неделя 1 — 19–25 октября, дальше по порядку до 25-й (5–11 апреля). В обычную неделю команды играют 3–4 матча, в короткие — 1–2: окно NBA Cup в начале декабря и перерыв All-Star в феврале. Кликни на неделю в календаре — в сетке «команда × день» видно, кто играет и дома, и в гостях. Количество матчей каждого игрока подставляется из календаря автоматически по его NBA-команде; при необходимости цифру можно поправить вручную, а кнопка «↺ Из календаря» вернёт значения из расписания. Включи «учёт матчей недели» — матч-ап и сводка пересчитаются на эту неделю.</p>
+        </details>
+        <details>
+          <summary>Откуда берётся статистика?</summary>
+          <p>Сейчас в <code>data/players.csv</code> загружены 200 игроков из Hashtag Basketball: дефолтная таблица «2026-27 NBA Regular Season (Updated daily)», обновлено 30 декабря 2026 (по игры 29 декабря). Это сезонные средние на момент обновления (медиана около 29 игр), поэтому цифры ещё могут меняться. Колонка <code>R#</code> сохраняет ранг сайта и носит справочный характер: ассистент сам сортирует игроков по сумме Z-score. Разделитель — точка с запятой, колонки: <code>R#;PLAYER;TEAM;FG%;FT%;3PM;PTS;TREB;AST;STL;BLK;TO</code>. Проценты — десятичной дробью, опционально с попытками в скобках, напр. <code>0,522 (11,3/21,6)</code> — так считаются веса. Хочешь другой срез, например прогноз на остаток сезона, — замени файл своими цифрами.</p>
+        </details>
+        <details>
+          <summary>Ассистент хранит данные о моих пиках?</summary>
+          <p>Названия всех 16 команд хранятся в браузере (localStorage) отдельно для каждой лиги — поле «🏷 Команды». Сами пики живут в памяти страницы: после обновления драфт начнётся заново. Это осознанно: драфт проходит за один вечер.</p>
+        </details>
+        <details>
+          <summary>Как сравнить все команды и выгрузить результаты?</summary>
+          <p>Вкладка «📊 Сводка» — таблица всех 16 команд сразу: суммы по каждой из 9 категорий, лидеры подсвечены зелёным, последние красным, клик по заголовку сортирует. Галочка «сырые итоги» вместо z-score показывает реальные очки, подборы и взвешенные по попыткам FG%/FT%. Кнопки «⬇ Драфт-борд», «⬇ Ростеры», «⬇ Сводка» и «⬇ Всё одним файлом» выгружают результаты в CSV с разделителем «;» — файл открывается в Excel и Google Таблицах без настроек.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>🏀 DraftAssist — создано для фанатов фэнтези НБА.</span>
+    <span>9 кат · 16 команд · твой CSV · v13.16</span>
+  </div>
+</footer>
+
+<script src="data.js?v=20261230a"></script>
+<script src="app.js?v=20261230a"></script>
+<script src="cal.js?v=20261230a"></script>
+
+<!-- ============ WEEK SCHEDULE MODAL ============ -->
+<div class="editor-modal" id="sched-modal">
+  <div class="editor-panel">
+    <div class="editor-head">
+      <h3>Игры игроков на неделе</h3>
+      <label class="sched-week">
+        Неделя
+        <input type="number" id="sched-week-n" min="1" max="25" value="1" />
+      </label>
+      <span class="editor-count" id="sched-count">0</span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="sched-cal" title="Подставить игры всех игроков из календаря НБА по их командам">↺ Из календаря</button>
+      <button class="btn btn-ghost btn-sm" id="sched-all3">Всем 3</button>
+      <button class="btn btn-ghost btn-sm" id="sched-all4">Всем 4</button>
+      <button class="btn btn-ghost btn-sm" id="sched-clear">Очистить</button>
+      <button class="btn btn-danger btn-sm" id="sched-close">× Закрыть</button>
+    </div>
+    <div class="table-wrap editor-table-wrap">
+      <div class="sched-search">
+        <input type="search" id="sched-search" placeholder="Поиск по имени…" />
+      </div>
+      <table class="editor-table">
+        <thead>
+          <tr><th>Игрок</th><th>NBA</th><th>Матчей</th></tr>
+        </thead>
+        <tbody id="sched-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EDITOR MODAL ============ -->
+<div class="editor-modal" id="editor-modal">
+  <div class="editor-panel">
+    <div class="editor-head">
+      <h3>Редактор данных игроков</h3>
+      <span class="editor-count" id="editor-count">0 игроков</span>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost btn-sm" id="ed-reset">↺ К исходным</button>
+      <button class="btn btn-ghost btn-sm" id="ed-export">⬇ Скачать CSV</button>
+      <button class="btn btn-primary btn-sm" id="ed-apply">Применить</button>
+      <button class="btn btn-danger btn-sm" id="ed-close">× Закрыть</button>
+    </div>
+    <div class="table-wrap editor-table-wrap">
+      <table class="editor-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Игрок</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th>
+            <th>BLK</th><th>3PM</th><th>FG%</th><th>FT%</th><th>TO</th><th>Z</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="editor-tbody"></tbody>
+      </table>
+    </div>
+    <div class="editor-add">
+      <button class="btn btn-ghost btn-sm" id="ed-add">＋ Добавить игрока</button>
+      <span class="editor-note">Проценты пиши десятичной дробью (0.569). Пустое поле = 0. Попытки в FG%/FT% сохраняются автоматически. Пересчёт Z-score — при «Применить».</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TEAM NAMES MODAL ============ -->
+<div class="editor-modal" id="names-modal">
+  <div class="editor-panel names-panel">
+    <div class="editor-head">
+      <h3>Названия команд</h3>
+      <span class="editor-count" id="names-count">0</span>
+      <span class="spacer"></span>
+      <button class="btn btn-primary btn-sm" id="names-apply">Сохранить</button>
+      <button class="btn btn-danger btn-sm" id="names-close">× Закрыть</button>
+    </div>
+    <div class="names-grid" id="names-grid"></div>
+    <div class="editor-add">
+      <span class="editor-note">Имена хранятся отдельно для каждой лиги. Пустое поле — «Команда N». Номер команды важен для снейк-порядка, имя — нет.</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
